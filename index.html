@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJOrtiz | Jaime Javier Ortiz Ordóñez — Gestión Territorial, Datos y Desarrollo</title>
+  <meta name="description" content="Portafolio y perfil profesional de Jaime Javier Ortiz Ordóñez (JJOrtiz). Ingeniero de Sistemas, Especialista en Finanzas Públicas y Magíster en Políticas Públicas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0B192C;
+      --bg-card: #112240;
+      --bg-light: #F4F7FA;
+      --surface: #FFFFFF;
+      --primary: #0F4C81;
+      --accent: #1E88E5;
+      --accent-soft: #E3F2FD;
+      --text-dark: #1A2332;
+      --text-muted: #526071;
+      --border: #E2E8F0;
+      --success: #16A34A;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(11, 25, 44, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #0284C7);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #FFFFFF !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background: #1565C0;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0B192C 0%, #0F2E52 55%, #133B6B 100%);
+      color: #FFFFFF;
+      padding: 84px 24px 92px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(30, 136, 229, 0.2);
+      border: 1px solid rgba(100, 181, 246, 0.35);
+      color: #90CAF9;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      color: #64B5F6;
+    }
+
+    .hero p {
+      color: #CBD5E1;
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #1565C0;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .profile-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid rgba(100, 181, 246, 0.65);
+      background: #163256;
+      flex-shrink: 0;
+    }
+
+    .profile-meta h3 {
+      font-size: 1rem;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+      font-weight: 700;
+    }
+
+    .profile-meta p {
+      font-size: 0.82rem;
+      color: #90CAF9;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-item {
+      background: rgba(11, 25, 44, 0.5);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-number {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 76px 24px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--bg-dark);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* SERVICES */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(11, 25, 44, 0.12);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--bg-light);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--bg-dark);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card ul li {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 800;
+      position: absolute;
+      left: 0;
+    }
+
+    /* PROJECTS */
+    .bg-white {
+      background: #FFFFFF;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: #EEF2F6;
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* ABOUT / EDUCATION */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .timeline-item {
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin-bottom: 22px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      color: var(--bg-dark);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .skills-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .skills-box h3 {
+      font-size: 1.1rem;
+      color: var(--bg-dark);
+      margin-bottom: 16px;
+    }
+
+    .skill-chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-chip {
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* CONTACT */
+    .contact-banner {
+      background: linear-gradient(135deg, var(--bg-dark), #12345B);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 52px 36px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(11, 25, 44, 0.2);
+    }
+
+    .contact-banner h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+
+    .contact-banner p {
+      color: #CBD5E1;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      font-size: 0.98rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    footer {
+      background: #081220;
+      color: #94A3B8;
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .cards-3,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand">
+        <span class="brand-badge">JJ</span>
+        <span>JJOrtiz</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#perfil">Perfil</a></li>
+          <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-tag">Disponible para Consultoría y Trabajo Remoto</span>
+        <h1>Jaime Javier Ortiz Ordóñez <span>| Estrategia Territorial, Datos y Software</span></h1>
+        <p>
+          Ingeniero de Sistemas, Especialista en Finanzas Públicas y Magíster en Políticas Públicas.
+          Conecto la gestión de proyectos y el análisis territorial con bases de datos relacionales,
+          automatización y desarrollo de aplicaciones web y móviles.
+        </p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary">Conversemos sobre tu proyecto</a>
+          <a href="#proyectos" class="btn btn-outline">Ver portafolio</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="profile-header">
+          <img src="img/perfil-jaime.jpg" alt="Retrato profesional de Jaime Javier Ortiz Ordóñez" class="profile-avatar" />
+          <div class="profile-meta">
+            <h3>Jaime Javier Ortiz O.</h3>
+            <p>Ing. de Sistemas · Mg. Políticas Públicas</p>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-number">+5 años</div>
+            <div class="stat-label">Desarrollo de software, bases de datos e instrucción</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">+4.8 años</div>
+            <div class="stat-label">Experiencia en administración y políticas públicas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">897 h</div>
+            <div class="stat-label">Formación certificada en Datos, IA, Web y SQL</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">Colombia / Remoto</div>
+            <div class="stat-label">Amazonía (Putumayo) y operación global</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Cómo puedo ayudarte</div>
+        <h2>Soluciones claras para equipos, consultoras y proyectos</h2>
+        <p>Acompañamiento técnico y operativo con enfoque en resultados, rigor documental y comunicación directa.</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">01</div>
+            <img src="img/srv-gestion.jpg" alt="Gestión operativa y coordinación territorial" class="card-thumb" />
+          </div>
+          <h3>Gestión Operativa y Proyectos</h3>
+          <p>Soporte remoto o territorial para coordinar actividades, compromisos y entregables sin perder trazabilidad.</p>
+          <ul>
+            <li>Matrices de actores y seguimiento de compromisos</li>
+            <li>Informes ejecutivos, actas y control documental</li>
+            <li>Coordinación interinstitucional y agendas técnicas</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">02</div>
+            <img src="img/srv-datos.jpg" alt="Bases de datos y análisis" class="card-thumb" />
+          </div>
+          <h3>Bases de Datos y Análisis</h3>
+          <p>Estructuración de información para convertir datos dispersos en sistemas confiables para la toma de decisiones.</p>
+          <ul>
+            <li>Modelado Entidad-Relación y diseño en PostgreSQL / SQL</li>
+            <li>Depuración de datos y reportes automatizados en Excel/PDF</li>
+            <li>Organización de repositorios y evidencias digitales</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-icon">03</div>
+            <img src="img/srv-dev.jpg" alt="Desarrollo web y móvil" class="card-thumb" />
+          </div>
+          <h3>Desarrollo Web y Móvil</h3>
+          <p>Prototipado y construcción de herramientas prácticas a la medida para procesos administrativos y operativos.</p>
+          <ul>
+            <li>Backends y APIs REST con Python y FastAPI</li>
+            <li>Interfaces web limpias en HTML, CSS y JavaScript</li>
+            <li>Apps móviles con Flutter/Dart y almacenamiento SQLite</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="bg-white">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Portafolio</div>
+        <h2>Proyectos destacados</h2>
+        <p>Ejemplos reales de sistemas y soluciones desarrolladas para gestión territorial, control operativo y automatización.</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="card">
+          <div class="card-icon" style="margin-bottom: 16px;">DB</div>
+          <h3>SisBD-ETH (TerraETH)</h3>
+          <p>Sistema web con base de datos relacional para la gestión de comisiones de campo, actas, compromisos, municipios DANE, contratos y generación automatizada de informes PDF y matrices Excel.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">HTML/JS</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" style="margin-bottom: 16px;">📱</div>
+          <h3>taller_control</h3>
+          <p>Aplicación móvil Android para gestión de talleres de vehículos, motocicletas y bicicletas, con persistencia local en SQLite y recordatorios directos de mantenimiento por WhatsApp.</p>
+          <div class="tag-row">
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Android APK</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" style="margin-bottom: 16px;">🐾</div>
+          <h3>citas_mascotas</h3>
+          <p>Aplicación móvil para la gestión y agendamiento de citas veterinarias y control de mascotas, enfocada en el seguimiento de consultas, vacunas y recordatorios.</p>
+          <div class="tag-row">
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Android APK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFIL Y TRAYECTORIA -->
+  <section id="perfil">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Trayectoria y Formación</div>
+        <h2>Respaldo académico y experiencia en campo</h2>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <div class="timeline-item">
+            <h4>Enlace Territorial Putumayo — ETH</h4>
+            <span>Agencia Nacional de Hidrocarburos (ANH) / Convenio RH Positivo · Putumayo, Colombia</span>
+            <p>Prevención y seguimiento de alertas tempranas, articulación interinstitucional, matrices de actores y elaboración de informes técnicos de comisiones en municipios productores del Putumayo (Región Amazónica de Colombia).</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Maestría en Políticas Públicas</h4>
+            <span>Formación de Posgrado</span>
+            <p>Análisis, diseño y evaluación de políticas públicas, gestión territorial y articulación con comunidades y entidades.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Especialización en Finanzas Públicas</h4>
+            <span>Formación de Posgrado</span>
+            <p>Planeación presupuestal, seguimiento financiero del sector público y rigor en el control de recursos.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Ingeniería de Sistemas</h4>
+            <span>Formación Profesional</span>
+            <p>Arquitectura de software, bases de datos relacionales, análisis de sistemas y automatización de procesos.</p>
+          </div>
+        </div>
+
+        <div class="skills-box">
+          <h3>Tecnologías y Competencias</h3>
+          <div class="skill-chip-wrap">
+            <span class="skill-chip">PostgreSQL / SQL</span>
+            <span class="skill-chip">Python / FastAPI</span>
+            <span class="skill-chip">HTML5 / CSS3 / JS</span>
+            <span class="skill-chip">Flutter / Dart</span>
+            <span class="skill-chip">Modelado E-R</span>
+            <span class="skill-chip">GitHub Pages</span>
+            <span class="skill-chip">Gestión Territorial</span>
+            <span class="skill-chip">Políticas Públicas</span>
+            <span class="skill-chip">Finanzas Públicas</span>
+            <span class="skill-chip">Informes Ejecutivos</span>
+            <span class="skill-chip">Control Documental</span>
+            <span class="skill-chip">SQLite</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="contact-banner">
+        <h2>¿Hablamos de tu próximo proyecto o vacante?</h2>
+        <p>Disponible para consultorías, gestión de proyectos, análisis de datos, soporte operativo remoto y desarrollo de herramientas a la medida.</p>
+        <div class="contact-actions">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-primary">Conectar en LinkedIn</a>
+          <a href="mailto:tu-correo@ejemplo.com" class="btn btn-outline">Enviar correo</a>
+          <a href="https://wa.me/573147434710" target="_blank" rel="noopener" class="btn btn-outline">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 JJOrtiz — Jaime Javier Ortiz Ordóñez. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
