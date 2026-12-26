@@ -31,15 +31,45 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html,
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-dark);
-      background-color: var(--bg-light);
-      line-height: 1.65;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    
+    .hero,
+    .hero-grid,
+    .hero-content,
+    .hero-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+    
+    .hero h1,
+    .hero p,
+    .hero .badge,
+    .hero .pill {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    
+    @media (max-width: 640px) {
+      .hero {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    
+      .hero h1 {
+        font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+        line-height: 1.15;
+      }
+    
+      .hero .badge,
+      .hero .pill {
+        white-space: normal;
+        max-width: 100%;
+        text-align: left;
+      }
     }
 
     /* NAV */
