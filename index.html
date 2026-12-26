@@ -352,6 +352,21 @@
       flex-shrink: 0;
     }
 
+    .project-title-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 14px;
+        }
+
+        .project-title-row .card-icon {
+        margin-bottom: 0;
+        }
+
+        .project-title-row h3 {
+        margin-bottom: 0;
+    }
+
     .card-thumb {
       width: 56px;
       height: 56px;
@@ -536,8 +551,7 @@
   <header>
     <div class="nav-container">
       <a href="#inicio" class="brand">
-        <span class="brand-badge">JJ</span>
-        <span>JJOrtiz</span>
+        <img src="img/logo-jjortiz.png" alt="Logo JJOrtiz — Gestión Territorial, Datos y Desarrollo" style="height: 80px; width: auto; object-fit: contain;" />
       </a>
       <nav>
         <ul>
@@ -663,8 +677,10 @@
 
       <div class="cards-3">
         <div class="card">
-          <div class="card-icon" style="margin-bottom: 16px;">DB</div>
-          <h3>SisBD-ETH (TerraETH)</h3>
+          <div class="project-title-row">
+            <div class="card-icon">DB</div>
+            <h3>SisBD-ETH (TerraETH)</h3>
+          </div>
           <p>Sistema web con base de datos relacional para la gestión de comisiones de campo, actas, compromisos, municipios DANE, contratos y generación automatizada de informes PDF y matrices Excel.</p>
           <div class="tag-row">
             <span class="tag">Python</span>
@@ -675,8 +691,10 @@
         </div>
 
         <div class="card">
-          <div class="card-icon" style="margin-bottom: 16px;">📱</div>
-          <h3>taller_control</h3>
+          <div class="project-title-row">
+            <div class="card-icon" style="margin-bottom: 16px;">📱</div>
+            <h3>taller_control</h3>
+          </div>
           <p>Aplicación móvil Android para gestión de talleres de vehículos, motocicletas y bicicletas, con persistencia local en SQLite y recordatorios directos de mantenimiento por WhatsApp.</p>
           <div class="tag-row">
             <span class="tag">Flutter</span>
@@ -687,8 +705,10 @@
         </div>
 
         <div class="card">
-          <div class="card-icon" style="margin-bottom: 16px;">🐾</div>
-          <h3>citas_mascotas</h3>
+          <div class="project-title-row">
+            <div class="card-icon" style="margin-bottom: 16px;">🐾</div>
+            <h3>citas_mascotas</h3>
+          </div>
           <p>Aplicación móvil para la gestión y agendamiento de citas veterinarias y control de mascotas, enfocada en el seguimiento de consultas, vacunas y recordatorios.</p>
           <div class="tag-row">
             <span class="tag">Flutter</span>
