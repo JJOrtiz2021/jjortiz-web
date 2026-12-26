@@ -573,6 +573,48 @@
         display: none;
       }
     }
+    @media (max-width: 640px) {
+      .hero-stats,
+      .stats-grid,
+      .hero-card .grid,
+      .hero-card > div:last-child {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+        width: 100%;
+      }
+    
+      .hero-card,
+      .hero-card > *,
+      .stat-card,
+      .stat-box {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+    
+      .hero-card h3,
+      .hero-card p,
+      .stat-card * {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+    
+      header .nav,
+      header nav {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    
+      .nav-links,
+      header nav a {
+        display: inline-flex !important;
+        align-items: center;
+        font-size: 0.85rem;
+        padding: 6px 8px;
+        white-space: nowrap;
+      }
+  }
   </style>
 </head>
 <body>
